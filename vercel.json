@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.ts": {
-      "includeFiles": "supabase/migrations/**",
+      "includeFiles": "{src/server/**,src/lib/**,src/types/**,supabase/migrations/**}",
       "maxDuration": 30
     }
   },

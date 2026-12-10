@@ -1,5 +1,9 @@
-import 'dotenv/config';
-import express, { type Express } from 'express';
+import express, {
+  type Express,
+  type NextFunction,
+  type Request,
+  type Response,
+} from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +12,7 @@ import {
   generateOrderNumber,
   slugify,
   validateCheckoutForm,
-} from '../lib/domain';
+} from '../lib/domain.ts';
 import {
   getServerSupabaseEnv,
   getSupabaseAdmin,
@@ -16,18 +20,24 @@ import {
   requireSupabaseAdmin,
   requireSupabaseAuth,
   type AuthenticatedRequest,
-} from './supabaseAdmin';
+} from './supabaseAdmin.ts';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 const STORAGE_BUCKET = 'product-images';
 
 async function resolveMigrationsDir(): Promise<string> {
-  const candidates = [
-    path.resolve(process.cwd(), 'supabase', 'migrations'),
-    path.resolve(__dirname, '..', '..', 'supabase', 'migrations'),
-    path.resolve(__dirname, 'supabase', 'migrations'),
-  ];
+  const candidates = [path.resolve(process.cwd(), 'supabase', 'migrations')];
+
+  try {
+    if (typeof import.meta?.url === 'string' && import.meta.url) {
+      const currentDir = path.dirname(fileURLToPath(import.meta.url));
+      candidates.push(
+        path.resolve(currentDir, '..', '..', 'supabase', 'migrations'),
+        path.resolve(currentDir, 'supabase', 'migrations'),
+      );
+    }
+  } catch {
+    // Ignore import.meta.url issues in bundled/CJS runtimes
+  }
 
   for (const dir of candidates) {
     try {
@@ -167,24 +177,29 @@ export function createApiApp(): Express {
   });
 
   app.get('/api/config-status', (_req, res) => {
-    const env = getServerSupabaseEnv();
+    try {
+      const env = getServerSupabaseEnv();
 
-    // Strictly expose ONLY public client keys (VITE_SUPABASE_URL + Publishable Key)
-    // NEVER return SUPABASE_SERVICE_ROLE_KEY or ADMIN_BOOTSTRAP_EMAIL values.
-    res.json({
-      supabaseClientConfigured: env.hasUrl && env.hasAnonKey,
-      supabaseServerConfigured: env.hasUrl && env.hasServiceRoleKey,
-      adminBootstrapConfigured: env.hasAdminBootstrapEmail,
-      envStatus: {
-        VITE_SUPABASE_URL: env.hasUrl,
-        VITE_SUPABASE_ANON_KEY: env.hasAnonKey,
-        SUPABASE_SERVICE_ROLE_KEY: env.hasServiceRoleKey,
-        ADMIN_BOOTSTRAP_EMAIL: env.hasAdminBootstrapEmail,
-      },
-      publicConfig:
-        env.hasUrl && env.hasAnonKey ? { url: env.url, anonKey: env.anonKey } : null,
-      storageBucket: STORAGE_BUCKET,
-    });
+      // Strictly expose ONLY public client keys (VITE_SUPABASE_URL + Publishable Key)
+      // NEVER return SUPABASE_SERVICE_ROLE_KEY or ADMIN_BOOTSTRAP_EMAIL values.
+      res.json({
+        supabaseClientConfigured: env.hasUrl && env.hasAnonKey,
+        supabaseServerConfigured: env.hasUrl && env.hasServiceRoleKey,
+        adminBootstrapConfigured: env.hasAdminBootstrapEmail,
+        envStatus: {
+          VITE_SUPABASE_URL: env.hasUrl,
+          VITE_SUPABASE_ANON_KEY: env.hasAnonKey,
+          SUPABASE_SERVICE_ROLE_KEY: env.hasServiceRoleKey,
+          ADMIN_BOOTSTRAP_EMAIL: env.hasAdminBootstrapEmail,
+        },
+        publicConfig:
+          env.hasUrl && env.hasAnonKey ? { url: env.url, anonKey: env.anonKey } : null,
+        storageBucket: STORAGE_BUCKET,
+      });
+    } catch (err) {
+      console.error('Failed to read config status:', err);
+      res.status(500).json({ error: 'Unable to evaluate server configuration status.' });
+    }
   });
 
   // Sync authenticated profile & apply ADMIN_BOOTSTRAP_EMAIL elevation if matched
@@ -1048,8 +1063,17 @@ export function createApiApp(): Express {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
 
+  // Global Express error middleware so unhandled synchronous/async middleware errors return JSON 500 cleanly
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    console.error('Unhandled Express API error:', err);
+    if (res.headersSent) {
+      res.end();
+      return;
+    }
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Internal server error.',
+    });
+  });
+
   return app;
 }
-
-const app = createApiApp();
-export default app;

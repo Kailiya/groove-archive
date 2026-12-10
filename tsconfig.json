@@ -15,6 +15,7 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "esModuleInterop": true,
+    "rewriteRelativeImportExtensions": true,
     "allowJs": true,
     "jsx": "react-jsx",
     "paths": {

@@ -1,11 +1,23 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { NextFunction, Request, Response } from 'express';
-import { normalizeSupabaseUrl } from '../lib/domain';
-import type { Profile } from '../types/index';
+import { normalizeSupabaseUrl } from '../lib/domain.ts';
+import type { Profile } from '../types/index.ts';
+
+function stripWrappingQuotes(raw?: string): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
 
 export function isValidEnvValue(val?: string): boolean {
   if (!val) return false;
-  const trimmed = val.trim();
+  const trimmed = stripWrappingQuotes(val);
   if (!trimmed) return false;
   if (
     trimmed.includes('your-project-id') ||
@@ -20,20 +32,33 @@ export function isValidEnvValue(val?: string): boolean {
   return true;
 }
 
+function isValidHttpUrl(val: string): boolean {
+  try {
+    const parsed = new URL(val);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 export function getServerSupabaseEnv() {
   const url = normalizeSupabaseUrl(
-    process.env['VITE_SUPABASE_URL'] || process.env['SUPABASE_URL'] || '',
+    stripWrappingQuotes(process.env['VITE_SUPABASE_URL'] || process.env['SUPABASE_URL'] || ''),
   );
-  const anonKey = (process.env['VITE_SUPABASE_ANON_KEY'] || process.env['SUPABASE_ANON_KEY'] || '').trim();
-  const serviceRoleKey = (process.env['SUPABASE_SERVICE_ROLE_KEY'] || '').trim();
-  const adminBootstrapEmail = (process.env['ADMIN_BOOTSTRAP_EMAIL'] || '').trim().toLowerCase();
+  const anonKey = stripWrappingQuotes(
+    process.env['VITE_SUPABASE_ANON_KEY'] || process.env['SUPABASE_ANON_KEY'] || '',
+  );
+  const serviceRoleKey = stripWrappingQuotes(process.env['SUPABASE_SERVICE_ROLE_KEY'] || '');
+  const adminBootstrapEmail = stripWrappingQuotes(
+    process.env['ADMIN_BOOTSTRAP_EMAIL'] || '',
+  ).toLowerCase();
 
   return {
     url,
     anonKey,
     serviceRoleKey,
     adminBootstrapEmail,
-    hasUrl: isValidEnvValue(url),
+    hasUrl: isValidEnvValue(url) && isValidHttpUrl(url),
     hasAnonKey: isValidEnvValue(anonKey),
     hasServiceRoleKey: isValidEnvValue(serviceRoleKey),
     hasAdminBootstrapEmail: Boolean(adminBootstrapEmail && adminBootstrapEmail.includes('@')),
@@ -44,29 +69,31 @@ let cachedAdminClient: SupabaseClient | null = null;
 let cachedAdminKeyFingerprint = '';
 
 export function getSupabaseAdmin(): SupabaseClient | null {
-  const env = getServerSupabaseEnv();
-  if (!env.hasUrl || !env.hasServiceRoleKey) return null;
+  try {
+    const env = getServerSupabaseEnv();
+    if (!env.hasUrl || !env.hasServiceRoleKey) return null;
 
-  const fingerprint = `${env.url}::${env.serviceRoleKey.slice(0, 12)}`;
-  if (!cachedAdminClient || cachedAdminKeyFingerprint !== fingerprint) {
-    cachedAdminClient = createClient(env.url, env.serviceRoleKey, {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-      },
-    });
-    cachedAdminKeyFingerprint = fingerprint;
+    const fingerprint = `${env.url}::${env.serviceRoleKey.slice(0, 12)}`;
+    if (!cachedAdminClient || cachedAdminKeyFingerprint !== fingerprint) {
+      cachedAdminClient = createClient(env.url, env.serviceRoleKey, {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      });
+      cachedAdminKeyFingerprint = fingerprint;
+    }
+    return cachedAdminClient;
+  } catch (err) {
+    console.error('Failed to initialize Supabase Admin client:', err);
+    return null;
   }
-  return cachedAdminClient;
 }
 
 export function isServerSupabaseConfigured(): boolean {
   const env = getServerSupabaseEnv();
   return env.hasUrl && env.hasServiceRoleKey;
 }
-
-// Keep static export compatibility
-export const supabaseAdmin: SupabaseClient | null = getSupabaseAdmin();
 
 export interface AuthenticatedRequest extends Request {
   authUser?: {

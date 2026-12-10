@@ -7,7 +7,7 @@ import type {
   PaymentMethod,
   Product,
   ProductFormat,
-} from '../types/index';
+} from '../types/index.ts';
 
 export const FREE_SHIPPING_THRESHOLD_IDR = 750_000;
 export const FLAT_SHIPPING_FEE_IDR = 25_000;
