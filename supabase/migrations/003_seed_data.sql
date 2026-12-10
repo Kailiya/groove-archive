@@ -1,0 +1,226 @@
+-- ============================================================================
+-- GROOVE ARCHIVE — Phase 1: Seed Data (Genres, Artists, Products, Images)
+-- Run this script THIRD in Supabase Dashboard -> SQL Editor
+-- ============================================================================
+
+-- 1. Categories (Music Genres)
+INSERT INTO public.categories (id, name, slug, description) VALUES
+  ('11111111-1111-4111-8111-111111111101', 'Jazz & Blue Note', 'jazz', 'Hard bop, modal jazz, and late-night quartet pressings from Tokyo, New York, and Jakarta.'),
+  ('11111111-1111-4111-8111-111111111102', 'City Pop & Funk', 'city-pop', '1980s Japanese urban boogie, analog synths, and obi-strip collector vinyl.'),
+  ('11111111-1111-4111-8111-111111111103', 'Indie & Post-Rock', 'indie-rock', 'Heavyweight 180g gatefold pressings, shoegaze, and contemporary alternative albums.'),
+  ('11111111-1111-4111-8111-111111111104', 'Soul & R&B', 'soul-rnb', 'Warm analog vocals, Motown grooves, and archival soul reissues.'),
+  ('11111111-1111-4111-8111-111111111105', 'Indonesian Classics', 'indonesian-classics', 'Restored Nusantara pop, progressive folk, and Jakarta jazz heritage recordings.'),
+  ('11111111-1111-4111-8111-111111111106', 'Archival Merchandise', 'merchandise', 'Anti-static record sleeves, turntable slipmats, and archival heavyweight tote bags.')
+ON CONFLICT (slug) DO NOTHING;
+
+-- 2. Artists
+INSERT INTO public.artists (id, name, slug, country, bio) VALUES
+  ('22222222-2222-4222-8222-222222222201', 'Art Blakey Quartet', 'art-blakey-quartet', 'United States', 'Pioneering hard bop ensemble known for explosive rhythm sections and timeless Blue Note sessions.'),
+  ('22222222-2222-4222-8222-222222222202', 'Tatsuro Yamashita', 'tatsuro-yamashita', 'Japan', 'Architect of Japanese City Pop blending lush horn arrangements, crisp slap bass, and coastal nostalgia.'),
+  ('22222222-2222-4222-8222-222222222203', 'Arcane Velvet', 'arcane-velvet', 'United Kingdom', 'Nocturnal post-rock and atmospheric chamber group pressed exclusively on heavyweight virgin vinyl.'),
+  ('22222222-2222-4222-8222-222222222204', 'Sore & Collective', 'sore-collective', 'Indonesia', 'Jakarta-based baroque pop collective famed for nostalgic analog warmth and brass arrangements.'),
+  ('22222222-2222-4222-8222-222222222205', 'Miki Matsubara', 'miki-matsubara', 'Japan', 'Iconic late-70s and early-80s Tokyo vocalist behind evergreen urban jazz-pop standards.'),
+  ('22222222-2222-4222-8222-222222222206', 'Chrisye', 'chrisye', 'Indonesia', 'Legendary Indonesian singer-songwriter whose late-70s progressive pop sessions defined an era.'),
+  ('22222222-2222-4222-8222-222222222207', 'Erykah Badu', 'erykah-badu', 'United States', 'Neo-soul visionary weaving dusty boom-bap percussion with jazz-inflected vocal phrasing.'),
+  ('22222222-2222-4222-8222-222222222208', 'Groove Archive Press', 'groove-archive-press', 'Indonesia', 'In-house archival editions, curation boxes, and turntable care essentials from Jakarta.')
+ON CONFLICT (slug) DO NOTHING;
+
+-- 3. Products (Indonesian Rupiah pricing)
+INSERT INTO public.products (
+  id, title, slug, catalog_number, artist_id, category_id, format, edition, release_year, label,
+  price, stock, description, tracklist, is_featured, is_new_arrival, is_best_seller, is_active
+) VALUES
+  (
+    '33333333-3333-4333-8333-333333333301',
+    'Moanin'' — Archival Mono Pressing',
+    'moanin-archival-mono-pressing',
+    'GA-LP-001',
+    '22222222-2222-4222-8222-222222222201',
+    '11111111-1111-4111-8111-111111111101',
+    'vinyl',
+    '180g Mono Remaster',
+    1958,
+    'Blue Note Archival',
+    685000,
+    12,
+    'Mastered directly from the original Hackensack mono tapes on 180-gram heavyweight black vinyl. Housed in a tip-on cardboard jacket with vintage crimson spine detail.',
+    ARRAY['A1. Moanin''', 'A2. Are You Real', 'A3. Along Came Betty', 'B1. The Drum Thunder Suite', 'B2. Blues March', 'B3. Come Rain or Come Shine'],
+    TRUE,
+    FALSE,
+    TRUE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333302',
+    'Midnight Tokyo Drift — Obi Edition',
+    'midnight-tokyo-drift-obi-edition',
+    'GA-LP-002',
+    '22222222-2222-4222-8222-222222222202',
+    '11111111-1111-4111-8111-111111111102',
+    'vinyl',
+    'Japanese Obi Reissue',
+    1982,
+    'Mellow Groove Japan',
+    890000,
+    7,
+    'Sought-after Japanese city pop collector pressing complete with folded crimson obi strip, full lyric insert, and warm half-speed analog lacquer cut.',
+    ARRAY['A1. Sparkle Horizon', 'A2. Shinjuku Rain', 'A3. Velvet Expressway', 'B1. Neon Bay 1984', 'B2. Plastic Reflections', 'B3. Last Train to Shibuya'],
+    TRUE,
+    TRUE,
+    TRUE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333303',
+    'Nocturnes — Crimson Translucent LP',
+    'nocturnes-crimson-translucent-lp',
+    'GA-LP-003',
+    '22222222-2222-4222-8222-222222222203',
+    '11111111-1111-4111-8111-111111111103',
+    'vinyl',
+    'Limited Crimson 180g Gatefold',
+    2024,
+    'Velvet Static UK',
+    575000,
+    4,
+    'Pressed on translucent deep crimson 180g vinyl inside an embossed charcoal gatefold sleeve. Strictly limited first pressing of 500 numbered copies.',
+    ARRAY['A1. Shadow Walk', 'A2. Echoes in Slate', 'A3. Dust & Brass', 'B1. Winter Tonearm', 'B2. Amber Filament', 'B3. Quiet Meridian'],
+    TRUE,
+    TRUE,
+    FALSE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333304',
+    'The Smoked Sessions — Vol. 1 Cassette',
+    'the-smoked-sessions-vol-1-cassette',
+    'GA-CS-004',
+    '22222222-2222-4222-8222-222222222204',
+    '11111111-1111-4111-8111-111111111105',
+    'cassette',
+    'Chrome Type II C-60 (049/500)',
+    2024,
+    'Analog Archive Jakarta',
+    195000,
+    18,
+    'Real-time duplicated on smoked-charcoal shell chrome tape with heavy letterpress cream J-card. Captures intimate midnight studio takes in Kemang.',
+    ARRAY['A1. Senja di Kebayoran', 'A2. Pergi Tanpa Pesan', 'A3. Ruang Hampa', 'B1. Sssst... (Acoustic)', 'B2. Matahari Pagi', 'B3. Karolina Tape Demo'],
+    FALSE,
+    TRUE,
+    TRUE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333305',
+    'Archive Sessions Vol. IV — Selected Works',
+    'archive-sessions-vol-iv-cd',
+    'GA-CD-005',
+    '22222222-2222-4222-8222-222222222206',
+    '11111111-1111-4111-8111-111111111105',
+    'cd',
+    'Deluxe Clothbound Digipak',
+    1978,
+    'Groove Archive Editions',
+    265000,
+    14,
+    '24-bit/96kHz archival transfer from master quarter-inch reels, presented in a numbered hardcover digipak with a 28-page archival essay booklet.',
+    ARRAY['01. Badai Pasti Berlalu', '02. Lilin-Lilin Kecil', '03. Merpati Putih', '04. Sabda Alam', '05. Angin Malam', '06. Juwita (Alternate Take)'],
+    FALSE,
+    TRUE,
+    FALSE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333306',
+    'Pocket Park — Tokyo 1980 Edition',
+    'pocket-park-tokyo-1980-edition',
+    'GA-LP-006',
+    '22222222-2222-4222-8222-222222222205',
+    '11111111-1111-4111-8111-111111111102',
+    'vinyl',
+    'Clear Amber Vinyl',
+    1980,
+    'Pony Canyon Archive',
+    760000,
+    3,
+    'Featuring the timeless City Pop anthem Stay With Me. Newly pressed on audiophile vinyl with faithful reproduction of the original 1980 Tokyo gatefold insert.',
+    ARRAY['A1. Mayonaka no Door (Stay With Me)', 'A2. It''s So Creamy', 'A3. Cryin''', 'B1. His Woman', 'B2. Manhattan Wind', 'B3. Love Was Really Gone'],
+    TRUE,
+    FALSE,
+    TRUE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333307',
+    'Mama''s Gun — 2LP Audiophile Pressing',
+    'mamas-gun-2lp-audiophile',
+    'GA-LP-007',
+    '22222222-2222-4222-8222-222222222207',
+    '11111111-1111-4111-8111-111111111104',
+    'vinyl',
+    '2LP Heavyweight 180g',
+    2000,
+    'Motown Archival',
+    725000,
+    9,
+    'Double LP edition featuring full analog dynamics across four sides, housed in matte-laminated heavyweight cardstock.',
+    ARRAY['A1. Penitentiary Philosophy', 'A2. Didn''t Cha Know', 'B1. ...& On', 'C1. Bag Lady', 'D1. Orange Moon', 'D2. Green Eyes'],
+    FALSE,
+    FALSE,
+    TRUE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333308',
+    'Archival Cork & Felt Turntable Mat',
+    'archival-cork-felt-turntable-mat',
+    'GA-MC-008',
+    '22222222-2222-4222-8222-222222222208',
+    '11111111-1111-4111-8111-111111111106',
+    'merch',
+    'Studio Care Series',
+    2025,
+    'Groove Archive Press',
+    320000,
+    22,
+    'Anti-static 3mm Portuguese cork & dense merino wool platter mat screen-printed with the Groove Archive calibration crest.',
+    ARRAY['12-inch standard platter fit', 'Anti-static dampening compound', 'Includes archival carbon fiber brush'],
+    FALSE,
+    TRUE,
+    FALSE,
+    TRUE
+  ),
+  (
+    '33333333-3333-4333-8333-333333333309',
+    'Heavyweight Canvas Record Tote — Charcoal',
+    'heavyweight-canvas-record-tote',
+    'GA-MC-009',
+    '22222222-2222-4222-8222-222222222208',
+    '11111111-1111-4111-8111-111111111106',
+    'merch',
+    '16oz Waxed Duck Canvas',
+    2025,
+    'Groove Archive Press',
+    245000,
+    15,
+    'Reinforced gusseted carryall engineered to hold up to 18 gatefold 12-inch LPs comfortably. Embroidered crimson archive monogram.',
+    ARRAY['Fits 18x 12-inch LPs', '16oz water-resistant charcoal canvas', 'Internal 7-inch pocket'],
+    FALSE,
+    FALSE,
+    TRUE,
+    TRUE
+  )
+ON CONFLICT (slug) DO NOTHING;
+
+-- 4. Product Images (Primary artwork mapping)
+INSERT INTO public.product_images (product_id, image_url, storage_path, alt_text, is_primary, sort_order) VALUES
+  ('33333333-3333-4333-8333-333333333301', '/src/assets/images/album_midnight_jazz_1796873089512.jpg', '', 'Moanin'' Archival Mono Vinyl Sleeve', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333302', '/src/assets/images/album_tokyo_citypop_1796873091162.jpg', '', 'Midnight Tokyo Drift Obi Vinyl Edition', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333303', '/src/assets/images/album_crimson_vinyl_1796873091707.jpg', '', 'Nocturnes Translucent Crimson Vinyl LP', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333304', '/src/assets/images/cassette_archival_edition_1796873091440.jpg', '', 'The Smoked Sessions Vol 1 Cassette Tape', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333305', '/src/assets/images/cd_digipak_boxset_1796873091788.jpg', '', 'Archive Sessions Vol IV Deluxe CD Digipak', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333306', '/src/assets/images/album_tokyo_citypop_1796873091162.jpg', '', 'Pocket Park Tokyo 1980 Edition LP', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333307', '/src/assets/images/album_midnight_jazz_1796873089512.jpg', '', 'Mama''s Gun 2LP Audiophile Pressing', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333308', '/src/assets/images/album_crimson_vinyl_1796873091707.jpg', '', 'Archival Cork and Felt Turntable Mat', TRUE, 0),
+  ('33333333-3333-4333-8333-333333333309', '/src/assets/images/cd_digipak_boxset_1796873091788.jpg', '', 'Heavyweight Canvas Record Tote Charcoal', TRUE, 0)
+ON CONFLICT DO NOTHING;

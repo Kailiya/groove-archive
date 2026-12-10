@@ -1,0 +1,6 @@
+{
+  "name": "GROOVE ARCHIVE",
+  "description": "Curated online music store specializing in vinyl records, CDs, cassette tapes, and archival music merchandise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
