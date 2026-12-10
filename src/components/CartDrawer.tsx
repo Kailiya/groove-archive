@@ -1,7 +1,7 @@
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { formatIDR, formatMediaLabel, getCartTotalsFromCartItems } from '../lib/domain.ts';
-import { ProductArtwork } from './ArtworkFallback.tsx';
+import { useStore } from '../context/StoreContext';
+import { formatIDR, formatMediaLabel, getCartTotalsFromCartItems } from '../lib/domain';
+import { ProductArtwork } from './ArtworkFallback';
 
 export function CartDrawer() {
   const {

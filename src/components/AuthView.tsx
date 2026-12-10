@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Lock, Shield, UserCheck } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { storeService } from '../services/storeService.ts';
+import { useStore } from '../context/StoreContext';
+import { storeService } from '../services/storeService';
 
 export function AuthView() {
   const { navigate, refreshAll, notify, isLiveSupabase, setSetupModalOpen } = useStore();

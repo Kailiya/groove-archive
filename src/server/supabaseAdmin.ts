@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { NextFunction, Request, Response } from 'express';
-import { normalizeSupabaseUrl } from '../lib/domain.ts';
-import type { Profile } from '../types/index.ts';
+import { normalizeSupabaseUrl } from '../lib/domain';
+import type { Profile } from '../types/index';
 
 export function isValidEnvValue(val?: string): boolean {
   if (!val) return false;

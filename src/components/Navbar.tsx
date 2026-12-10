@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
+import { useStore } from '../context/StoreContext';
 
 export function Navbar() {
   const {

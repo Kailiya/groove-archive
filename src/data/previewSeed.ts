@@ -1,4 +1,4 @@
-import type { Artist, Category, Order, Product, Profile, Review } from '../types/index.ts';
+import type { Artist, Category, Order, Product, Profile, Review } from '../types/index';
 
 /**
  * Preview fallback catalog used ONLY when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY

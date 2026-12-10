@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, CreditCard, Truck } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
+import { useStore } from '../context/StoreContext';
 import {
   formatIDR,
   getCartTotalsFromCartItems,
   getOrderStatusLabel,
   isPersistedOrderReceipt,
   validateCheckoutForm,
-} from '../lib/domain.ts';
-import { storeService } from '../services/storeService.ts';
-import type { PaymentMethod } from '../types/index.ts';
+} from '../lib/domain';
+import { storeService } from '../services/storeService';
+import type { PaymentMethod } from '../types/index';
 
 export function CheckoutView() {
   const {

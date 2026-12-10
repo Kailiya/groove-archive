@@ -1,8 +1,8 @@
 import { Heart, ShoppingBag } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { formatIDR, formatMediaLabel } from '../lib/domain.ts';
-import type { Product } from '../types/index.ts';
-import { ProductArtwork } from './ArtworkFallback.tsx';
+import { useStore } from '../context/StoreContext';
+import { formatIDR, formatMediaLabel } from '../lib/domain';
+import type { Product } from '../types/index';
+import { ProductArtwork } from './ArtworkFallback';
 
 interface ProductCardProps {
   product: Product;

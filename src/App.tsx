@@ -4,19 +4,19 @@
  */
 
 import { X } from 'lucide-react';
-import { AdminDashboardView } from './components/AdminDashboardView.tsx';
-import { AuthView } from './components/AuthView.tsx';
-import { CartDrawer } from './components/CartDrawer.tsx';
-import { CatalogView } from './components/CatalogView.tsx';
-import { CheckoutView } from './components/CheckoutView.tsx';
-import { CustomerDashboardView } from './components/CustomerDashboardView.tsx';
-import { HomeView } from './components/HomeView.tsx';
-import { Navbar } from './components/Navbar.tsx';
-import { OrderDetailView } from './components/OrderDetailView.tsx';
-import { OrdersHistoryView } from './components/OrdersHistoryView.tsx';
-import { ProductDetailView } from './components/ProductDetailView.tsx';
-import { SupabaseSetupModal } from './components/SupabaseSetupModal.tsx';
-import { StoreProvider, useStore } from './context/StoreContext.tsx';
+import { AdminDashboardView } from './components/AdminDashboardView';
+import { AuthView } from './components/AuthView';
+import { CartDrawer } from './components/CartDrawer';
+import { CatalogView } from './components/CatalogView';
+import { CheckoutView } from './components/CheckoutView';
+import { CustomerDashboardView } from './components/CustomerDashboardView';
+import { HomeView } from './components/HomeView';
+import { Navbar } from './components/Navbar';
+import { OrderDetailView } from './components/OrderDetailView';
+import { OrdersHistoryView } from './components/OrdersHistoryView';
+import { ProductDetailView } from './components/ProductDetailView';
+import { SupabaseSetupModal } from './components/SupabaseSetupModal';
+import { StoreProvider, useStore } from './context/StoreContext';
 
 function GrooveArchiveShell() {
   const { view, isLoading, toasts, dismissToast } = useStore();

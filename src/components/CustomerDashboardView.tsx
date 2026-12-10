@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AlertCircle, ArrowRight, Heart, LogOut, Package, Shield, User } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { formatIDR, formatMediaLabel, formatOrderDate, getOrderStatusLabel } from '../lib/domain.ts';
-import { storeService } from '../services/storeService.ts';
-import type { Order } from '../types/index.ts';
-import { ProductCard } from './ProductCard.tsx';
+import { useStore } from '../context/StoreContext';
+import { formatIDR, formatMediaLabel, formatOrderDate, getOrderStatusLabel } from '../lib/domain';
+import { storeService } from '../services/storeService';
+import type { Order } from '../types/index';
+import { ProductCard } from './ProductCard';
 
 type CustomerTab = 'orders' | 'wishlist' | 'profile';
 

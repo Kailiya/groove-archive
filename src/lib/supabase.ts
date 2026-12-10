@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { normalizeSupabaseUrl } from './domain.ts';
+import { normalizeSupabaseUrl } from './domain';
 
 export const STORAGE_BUCKET = 'product-images';
 

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Heart, Minus, Plus, ShoppingBag, Star } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { formatIDR, formatMediaLabel } from '../lib/domain.ts';
-import { storeService } from '../services/storeService.ts';
-import type { Review } from '../types/index.ts';
-import { ProductArtwork } from './ArtworkFallback.tsx';
-import { ProductCard } from './ProductCard.tsx';
+import { useStore } from '../context/StoreContext';
+import { formatIDR, formatMediaLabel } from '../lib/domain';
+import { storeService } from '../services/storeService';
+import type { Review } from '../types/index';
+import { ProductArtwork } from './ArtworkFallback';
+import { ProductCard } from './ProductCard';
 
 export function ProductDetailView() {
   const {

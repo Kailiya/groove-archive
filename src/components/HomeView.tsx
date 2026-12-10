@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Disc, Headphones, ShieldCheck, Truck } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { ProductCard } from './ProductCard.tsx';
+import { useStore } from '../context/StoreContext';
+import { ProductCard } from './ProductCard';
 
 export function HomeView() {
   const {

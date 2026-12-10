@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { filterAndSortProducts } from '../lib/domain.ts';
-import type { CatalogFilters, ProductFormat } from '../types/index.ts';
-import { ProductCard } from './ProductCard.tsx';
+import { useStore } from '../context/StoreContext';
+import { filterAndSortProducts } from '../lib/domain';
+import type { CatalogFilters, ProductFormat } from '../types/index';
+import { ProductCard } from './ProductCard';
 
 type PriceBand = 'all' | 'under_300k' | '300k_700k' | 'over_700k';
 

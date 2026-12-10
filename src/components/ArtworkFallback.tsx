@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Disc3 } from 'lucide-react';
-import type { Product } from '../types/index.ts';
+import type { Product } from '../types/index';
 
 interface ProductArtworkProps {
   product: Product;

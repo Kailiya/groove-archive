@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { getSupabaseClient, isSupabaseClientConfigured } from '../lib/supabase.ts';
-import { storeService, type SupabaseEnvStatus } from '../services/storeService.ts';
+import { getSupabaseClient, isSupabaseClientConfigured } from '../lib/supabase';
+import { storeService, type SupabaseEnvStatus } from '../services/storeService';
 import type {
   Artist,
   CartItem,
@@ -10,7 +10,7 @@ import type {
   ProductFormat,
   Profile,
   WishlistItem,
-} from '../types/index.ts';
+} from '../types/index';
 
 export type AppView =
   | 'home'

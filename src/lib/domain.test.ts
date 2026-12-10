@@ -8,8 +8,8 @@ import {
   slugify,
   validateCheckoutForm,
   validateStockAvailability,
-} from './domain.ts';
-import type { Product } from '../types/index.ts';
+} from './domain';
+import type { Product } from '../types/index';
 
 test('formatIDR formats Indonesian Rupiah with dot separators', () => {
   assert.equal(formatIDR(685000), 'Rp 685.000');
@@ -158,7 +158,7 @@ test('filterAndSortProducts filters by format, category, search, price, and sort
 });
 
 test('normalizeSupabaseUrl strips /rest/v1/ and trailing slashes safely', async () => {
-  const { normalizeSupabaseUrl } = await import('./domain.ts');
+  const { normalizeSupabaseUrl } = await import('./domain');
   assert.equal(
     normalizeSupabaseUrl('https://abcxyz.supabase.co/rest/v1/'),
     'https://abcxyz.supabase.co',
@@ -179,7 +179,7 @@ test('order history helpers sort newest first, aggregate quantities, and validat
     getOrderTotalQuantity,
     isPersistedOrderReceipt,
     formatOrderDate,
-  } = await import('./domain.ts');
+  } = await import('./domain');
 
   const older = {
     id: 'ord-1',

@@ -9,8 +9,8 @@ import {
   X,
   AlertCircle,
 } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { storeService, type DatabaseProbeResult } from '../services/storeService.ts';
+import { useStore } from '../context/StoreContext';
+import { storeService, type DatabaseProbeResult } from '../services/storeService';
 
 function StatusRow({
   label,

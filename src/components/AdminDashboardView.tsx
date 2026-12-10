@@ -11,9 +11,9 @@ import {
   Trash2,
   Users,
 } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
-import { formatIDR, formatMediaLabel, getOrderStatusLabel } from '../lib/domain.ts';
-import { storeService } from '../services/storeService.ts';
+import { useStore } from '../context/StoreContext';
+import { formatIDR, formatMediaLabel, getOrderStatusLabel } from '../lib/domain';
+import { storeService } from '../services/storeService';
 import type {
   AdminStats,
   Order,
@@ -21,7 +21,7 @@ import type {
   Product,
   ProductFormat,
   Profile,
-} from '../types/index.ts';
+} from '../types/index';
 
 type AdminTab = 'overview' | 'products' | 'categories' | 'artists' | 'orders' | 'customers';
 

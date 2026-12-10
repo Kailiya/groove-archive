@@ -4,19 +4,19 @@ import {
   PREVIEW_PRODUCTS,
   PREVIEW_PROFILES,
   PREVIEW_REVIEWS,
-} from '../data/previewSeed.ts';
+} from '../data/previewSeed';
 import {
   isPersistedOrderReceipt,
   slugify,
   sortOrdersByNewest,
   validateCheckoutForm,
   type CheckoutInput,
-} from '../lib/domain.ts';
+} from '../lib/domain';
 import {
   getSupabaseClient,
   initSupabaseClient,
   isSupabaseClientConfigured,
-} from '../lib/supabase.ts';
+} from '../lib/supabase';
 export interface SupabaseEnvStatus {
   VITE_SUPABASE_URL: boolean;
   VITE_SUPABASE_ANON_KEY: boolean;
@@ -51,7 +51,7 @@ import type {
   Review,
   UserRole,
   WishlistItem,
-} from '../types/index.ts';
+} from '../types/index';
 
 interface PreviewState {
   products: Product[];

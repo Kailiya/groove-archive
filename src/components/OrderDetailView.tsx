@@ -8,16 +8,16 @@ import {
   PackageCheck,
   Truck,
 } from 'lucide-react';
-import { useStore } from '../context/StoreContext.tsx';
+import { useStore } from '../context/StoreContext';
 import {
   formatIDR,
   formatMediaLabel,
   formatOrderDate,
   getOrderStatusLabel,
   getOrderTotalQuantity,
-} from '../lib/domain.ts';
-import { storeService } from '../services/storeService.ts';
-import type { Order } from '../types/index.ts';
+} from '../lib/domain';
+import { storeService } from '../services/storeService';
+import type { Order } from '../types/index';
 
 export function OrderDetailView() {
   const { profile, selectedOrderId, navigate } = useStore();
